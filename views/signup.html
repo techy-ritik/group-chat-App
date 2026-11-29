@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>signUp</title>
+    <link rel="stylesheet" href="css/style.css">
+  </head>
+  <body>
+    <nav class="navbar">
+      <h3 class="heading">Group Chat App</h3>
+    </nav>
+
+    <div class="registerFormDiv">
+      <form action="/register" method="post" class="registerForm">
+        <h4 id="registerFormHeading">Register Here</h4>
+        <label for="username">Name:</label>
+        <input type="text" name="username" id="username" />
+        <label for="email">Email Id:</label>
+        <input type="email" name="email" id="email" />
+        <label for="telephone">Number:</label>
+        <input type="tel" name="telephone" id="telephone">
+        <label for="registerPassword">Password:</label>
+        <div class="password-container">
+          <input type="password" name="password" id="registerPassword" />
+          <button type="button" class="eye-btn" id="eyeBtn">👁</button>
+        </div>
+        <button type="submit" class="register-btn">Sign Up</button>
+      </form>
+    </div>
+    <p>Already registered, click here to <a href="/login.html">login</a></p>
+
+    <script src="js/script.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/axios/1.11.0/axios.min.js"></script>
+  </body>
+</html>

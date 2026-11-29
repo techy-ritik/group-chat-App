@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>login</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <nav class="navbar">
+      <h3 class="heading">Group Chat App</h3>
+    </nav>
+
+    <div class="loginFormDiv">
+      <form action="" method="post" class="loginForm">
+        <h4 class="loginFormHeading">Sign In</h4>
+        <label for="email">email id:</label>
+        <input type="email" name="email" id="email" />
+        <label for="loginPassword">Password:</label>
+        <div class="password-container">
+          <input type="password" name="password" id="loginPassword" />
+          <button type="button" class="eye-btn" id="eyeBtn">👁</button>
+        </div>
+        <button type="button" class="password-reset-btn">
+          forgot passowrd
+        </button>
+        <button type="submit" class="login-btn">Login</button>
+      </form>
+    </div>
+
+    <p>Not registered yet, click here to <a href="/signUp.html">Register</a></p>
+
+    <script src="js/script.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/axios/1.11.0/axios.min.js"></script>
+  </body>
+</html>
