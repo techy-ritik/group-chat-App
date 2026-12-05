@@ -8,9 +8,17 @@ const user = sequelize.define('User',{
         autoIncrement : true,
         allowNull: false,
     },
-    name : {
+    username : {
         type : Sequelize.STRING,
         allowNull : false
+    },
+    email:{
+        type : Sequelize.STRING,
+        allowNull : false
+    },
+    phone:{
+        type : Sequelize.STRING,
+        allowNull : false,
     },
     password:{
         type:Sequelize.STRING,

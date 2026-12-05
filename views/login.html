@@ -12,13 +12,13 @@
     </nav>
 
     <div class="loginFormDiv">
-      <form action="" method="post" class="loginForm">
+      <form action="/login" method="post" class="loginForm">
         <h4 class="loginFormHeading">Sign In</h4>
         <label for="email">email id:</label>
-        <input type="email" name="email" id="email" />
+        <input type="email" name="email" id="email" required/>
         <label for="loginPassword">Password:</label>
         <div class="password-container">
-          <input type="password" name="password" id="loginPassword" />
+          <input type="password" name="password" id="loginPassword" class="password" required/>
           <button type="button" class="eye-btn" id="eyeBtn">👁</button>
         </div>
         <button type="button" class="password-reset-btn">
@@ -29,6 +29,8 @@
     </div>
 
     <p>Not registered yet, click here to <a href="/signUp.html">Register</a></p>
+
+    
 
     <script src="js/script.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/axios/1.11.0/axios.min.js"></script>
