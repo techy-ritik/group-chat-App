@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>chat</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <nav class="navbar">
+      <h3 class="heading">Group Chat App</h3>
+      <button type="button" class="logout-btn" id="logoutBtn">Logout</button>
+    </nav>
+
+    <main class="chat-page">
+      <section class="chat-window">
+        <header class="chat-header">
+          <div class="group-avatar">G</div>
+          <div class="group-info">
+            <h2 class="group-name">Group Chat</h2>
+            <p class="group-status">Everyone is here</p>
+          </div>
+        </header>
+
+        <div class="messages" id="messages" aria-live="polite"></div>
+
+        <button
+          type="button"
+          class="scroll-down-btn"
+          id="scrollDownBtn"
+          aria-label="Scroll to latest message"
+          hidden
+        >
+          ↓ <span id="newCount"></span>
+        </button>
+
+        <form class="composer" id="composer">
+          <textarea
+            id="messageInput"
+            rows="1"
+            placeholder="Type a message"
+          ></textarea>
+          <button
+            type="submit"
+            class="send-btn"
+            id="sendBtn"
+            aria-label="Send message"
+            disabled
+          >
+            ➤
+          </button>
+        </form>
+      </section>
+    </main>
+
+    <script src="js/script.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/axios/1.11.0/axios.min.js"></script>
+  </body>
+</html>
