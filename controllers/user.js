@@ -56,7 +56,7 @@ exports.userLogin = async (req, res) => {
       res.status(404).json({ message: "user not available" });
       return;
     }
-    const matchPassword = bcrypt.compare(password, loggedInUser.password);
+    const matchPassword = await bcrypt.compare(password, loggedInUser.password);
     if (matchPassword == false) {
       res
         .status(401)
@@ -80,6 +80,6 @@ exports.userLogin = async (req, res) => {
 function generateTokens(userId) {
   return (token = jwt.sign(
     { userId: userId },
-    v4(),
+    process.env.SECRET_ENCRYPTION_KEY,
   ));
 }

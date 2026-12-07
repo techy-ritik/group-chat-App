@@ -1,6 +1,5 @@
 const registerForm = document.querySelector(".registerForm");
-
-/** registeration form */
+/** user registeration */
 //=======================
 if (registerForm) {
   registerForm.addEventListener("submit", async (event) => {
@@ -25,7 +24,7 @@ if (registerForm) {
   });
 }
 
-/** login form */
+/** user login */
 //===============
 const loginForm = document.querySelector(".loginForm");
 if (loginForm) {
@@ -40,9 +39,10 @@ if (loginForm) {
       const loggedInUser = await axios.post("/login", loginUserObj);
       console.log("response data", loggedInUser.data);
 
-      localStorage.setItem('token',loggedInUser.data.token);
+      localStorage.setItem("token", loggedInUser.data.token);
       alert(loggedInUser.data.message);
-      
+
+      window.location.href = "/chat.html";
     } catch (err) {
       console.log(err);
       alert(err.response.data.message);
@@ -50,14 +50,79 @@ if (loginForm) {
   });
 }
 
-const eyeBtn = document.querySelector("#eyeBtn");
-eyeBtn.addEventListener("click", () => {
-  const passwordInput = document.querySelector(".password");
-  if (passwordInput.type === "password") {
-    passwordInput.type = "text";
-  } else if (passwordInput.type === "text") {
-    passwordInput.type = "password";
+/** show password */
+//==================
+
+if (registerForm || loginForm) {
+  const eyeBtn = document.querySelector("#eyeBtn");
+  eyeBtn.addEventListener("click", () => {
+    const passwordInput = document.querySelector(".password");
+    if (passwordInput.type === "password") {
+      passwordInput.type = "text";
+    } else if (passwordInput.type === "text") {
+      passwordInput.type = "password";
+    }
+  });
+}
+
+function getToken() {
+  return localStorage.getItem("token");
+}
+
+//token check
+//-------------
+if (!(registerForm || loginForm)) {
+  if (!getToken()) {
+    alert("please login !!");
+    window.location.href = "/login.html";
   }
-});
+}
 
+/** chat manage */
+//================
 
+const chatMsgForm = document.querySelector(".composer");
+if (chatMsgForm) {
+  const msgInput = document.getElementById("messageInput");
+  const chatFormSubmitBtn = document.querySelector("#sendBtn");
+
+  msgInput.addEventListener("input", () => {
+    const msgBoxContent = msgInput.value.trim();
+    if (msgBoxContent === "") {
+      chatFormSubmitBtn.disabled = true;
+    } else {
+      chatFormSubmitBtn.disabled = false;
+    }
+    // chatFormSubmitBtn.disabled = msgInput.value.trim() === "";   // this is one liner for above if-else boolean comaprison
+  });
+
+  chatMsgForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    try {
+      const newChatObj = {
+        sentChat: document.getElementById("messageInput").value,
+      };
+
+      console.log(newChatObj);
+      const newChat = await axios.post("/chat/add-chat", newChatObj, {
+        headers: { Authorization: getToken() },
+      });
+
+      console.log(newChat.data.chatMsg);
+
+    } catch (err) {
+      console.log(err);
+    }
+  });
+}
+
+/** user logOut */
+//================
+const logoutBtn = document.querySelector("#logoutBtn");
+if (logoutBtn) {
+  logoutBtn.addEventListener("click", () => {
+    localStorage.clear();
+    sessionStorage.clear();
+    window.location.href = "/login.html";
+  });
+}
