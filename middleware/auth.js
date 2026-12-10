@@ -7,6 +7,7 @@ const userModel = require('../models/user')
 exports.userAuthentication = async (req, res, next) => {
   try {
     const token = req.header("Authorization");
+    console.log('token',token);
 
     if(!token){
         res.status(401).json({message : "please login again..!"});

@@ -11,7 +11,19 @@ exports.addChatMsg = async (req, res) => {
     });
 
     res.status(200).json(newStoredMsg);
+  } catch (err) {
+    console.log(err);
+  }
+};
 
+exports.getChatMsgs = async (req, res) => {
+  try {
+    console.log("get chat msgs");
+    const allChat = await chatModel.findAll({
+      attributes: ["chatMsg", "UserId"],
+    });
+
+    res.status(200).json(allChat);
   } catch (err) {
     console.log(err);
   }

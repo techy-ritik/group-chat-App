@@ -114,6 +114,17 @@ if (chatMsgForm) {
       console.log(err);
     }
   });
+
+  window.addEventListener('DOMContentLoaded',async()=>{
+    console.log("chat page");
+    const allChat = await axios.get("/chat/fetch-msgs", {
+      headers: { Authorization: getToken() },
+    });
+
+    console.log("all chat",allChat.data)
+  })
+
+
 }
 
 /** user logOut */
