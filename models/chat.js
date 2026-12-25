@@ -5,7 +5,7 @@ const chat = sequelize.define('Chat',{
     id:{
         type : Sequelize.INTEGER,
         primaryKey : true,
-        allowNull : true,
+        allowNull : false,
         autoIncrement : true,
     },
     chatMsg : {
