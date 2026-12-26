@@ -6,15 +6,17 @@ exports.addChatMsg = async (req, res) => {
   try {
     const loggedInUser = req.user;
     const { sentChat } = req.body;
-    
-    if(sentChat.length == 0){
-      return res.status(500).json({message: "no message found"})
+
+    if (sentChat.length == 0) {
+      return res.status(500).json({ message: "no message found" });
     }
 
     const newStoredMsg = await chatModel.create({
       chatMsg: sentChat,
       UserId: loggedInUser.id,
     });
+
+    res.status(200).json(newStoredMsg);
 
     /** long polling implementation */
     //-----------------------------------------
@@ -25,9 +27,7 @@ exports.addChatMsg = async (req, res) => {
     // clientresObjects = [];
     // res.status(200).json('new chat sent through fetchChat api call');
     //------------------------------------------------------------------
-
-    res.status(200).json(newStoredMsg);
-
+    
   } catch (err) {
     console.log(err);
   }
@@ -53,7 +53,7 @@ exports.getChatMsgs = async (req, res) => {
     /** we are fetching complete saved chat msg at each user's request */
     //-------------------------------------------------------------------
     const allChat = await chatModel.findAll({
-      attributes: ["id","chatMsg", "UserId"],
+      attributes: ["id", "chatMsg", "UserId"],
     });
     res.status(200).json(allChat);
     //-------------------------------------------------------------------

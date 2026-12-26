@@ -131,7 +131,42 @@ if (chatMsgForm) {
 
   /** webSocket implementation */
   //------------------------------
-  const socket = new WebSocket("ws://localhost:4000"); // here we have to set connection by calling constructor function "webSocket()" which is available to use in the browser itself
+  // const socket = new WebSocket("ws://localhost:4000"); // here we have established connection by calling constructor function "webSocket()" which is available to use in the browser itself
+
+  // chatMsgForm.addEventListener("submit", async (event) => {
+  //   try {
+  //     event.preventDefault();
+  //     const newChatObj = {
+  //       sentChat: document.getElementById("messageInput").value.trim(),
+  //     };
+
+  //     const newChat = await axios.post("/chat/add-chat", newChatObj, {    // here i'm making this axios api call for saving the chat msg in the database so that it can be recovered later on page refresh and from here the recived promise response msg will getpassed through socket server
+  //       headers: { Authorization: getToken() },
+  //     });
+
+  //     socket.send(newChat.data.chatMsg); //  we are sending the input chat msg to the webSocket server
+
+  //     chatMsgForm.reset();
+  //     chatFormSubmitBtn.disabled = true;
+
+  //   } catch (err) {
+  //     console.log(err);
+  //     alert(err.response.data.message)
+  //   }
+  // });
+
+  // socket.onmessage = async (event) => {
+  //   //  here it'll recieve msg info in the event from the server on all the user
+  //   const message = await event.data.text(); // we are extracting the recieved msg in text string which was in the form of blob data and as we are using .text() which returns a promise so we have to use await to get the resolved text
+  //   console.log(message);
+  //   liveChatDisplay(message);
+  // };
+  //------------------------------
+
+
+  /** socket.io implementation */
+  //-------------------------------
+  const socket = io("ws://localhost:4000");    //  here we establish connection with the socket.io server
 
   chatMsgForm.addEventListener("submit", async (event) => {
     try {
@@ -140,27 +175,29 @@ if (chatMsgForm) {
         sentChat: document.getElementById("messageInput").value.trim(),
       };
 
-      const newChat = await axios.post("/chat/add-chat", newChatObj, {    // here i'm making this axios api call for saving the chat msg in the database so that it can be recovered later on page refresh and from here the recived promise response msg will getpassed through socket server 
+      const newChat = await axios.post("/chat/add-chat", newChatObj, {
+        // here i'm making this axios api call for saving the chat msg in the database so that it can be recovered later on page refresh and from here the recived promise response msg will getpassed through socket server
         headers: { Authorization: getToken() },
       });
 
-      socket.send(newChat.data.chatMsg); //  we are sending the input chat msg to the webSocket server
+      console.log("new saved chat",newChat.data.chatMsg);
+
+      socket.emit("chat-message",newChat.data.chatMsg); //  we are sending the input chat msg to the webSocket server and we should keep 1st argument of string i.e. "chat-message" same as in .on() method in server side
 
       chatMsgForm.reset();
       chatFormSubmitBtn.disabled = true;
-
     } catch (err) {
       console.log(err);
-      alert(err.response.data.message)
+      alert(err.response.data.message);
     }
   });
 
-  socket.onmessage = async (event) => {
-    //  here it'll recieve msg info in the event from the server on all the user
-    const message = await event.data.text(); // we are extracting the recieved msg in text string which was in the form of blob data and as we are using .text() which returns a promise so we have to use await to get the resolved text
-    console.log(message);
+  socket.on("chat-message",({connectionId,message})=>{
+    console.log(`new msg from ${connectionId}:`, message);
     liveChatDisplay(message);
-  };
+  })
+  //------------------------------------------------
+
 }
 
 async function fetchChat() {

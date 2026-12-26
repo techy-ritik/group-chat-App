@@ -5,6 +5,7 @@ const path = require("path");
 const dotenv = require("dotenv");
 dotenv.config();
 const webSocket = require('ws');
+const socketIo = require('socket.io');
 const sequelize = require("./util/database");
 const userRoutes = require("./routes/user");
 const chatRoute = require('./routes/chat')
@@ -22,11 +23,23 @@ app.use(userRoutes);
 app.use('/chat',chatRoute);
 
 const server = http.createServer(app);
-const wss = new webSocket.Server({server});       //  here it's establishing connection with webSocket server and it needs to be connected for one time only and after that all the communication takes place on that server 
-if(wss){
-  console.log("web socket connection established")
-chatSocket(wss);
+/** websocket connection setUp */
+//-----------------------------------
+// const wss = new webSocket.Server({server});       //  here it's created the server with webSocket server and it needs to be connected further for one time only and after that all the communication takes place on that server 
+// if(wss){
+//   console.log("web socket server created")
+// chatSocket(wss);
+// }
+//--------------------------------------
+
+/** socket.io connection setup */
+//-----------------------------------
+const socketIoserver = new socketIo.Server(server);
+if(socketIoserver){
+  console.log('socket.io server created');
+  chatSocket(socketIoserver);
 }
+//-------------------------------------
 
 
 async function serverStart() {

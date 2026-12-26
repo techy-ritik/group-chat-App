@@ -392,14 +392,19 @@ body > p a:hover {
 
 /* =========================
    MESSAGES AREA
+   -> updated: column-reverse keeps the scroll pinned to the bottom,
+      so new messages are always visible without manual scrolling
 ========================= */
 
 .messages {
   flex: 1;
   min-height: 0;
   display: flex;
-  flex-direction: column;
-  gap: 6px;
+
+  /* reversed: the scroll position starts at the bottom and stays there
+     as the message list grows */
+  flex-direction: column-reverse;
+
   padding: 20px;
   overflow-y: auto;
 
@@ -408,6 +413,12 @@ body > p a:hover {
 
   scrollbar-width: thin;
   scrollbar-color: #334155 transparent;
+}
+
+/* the <ul> must keep its full height, otherwise it shrinks to the
+   box and the messages overflow it instead of scrolling */
+.messages > .msgList {
+  flex-shrink: 0;
 }
 
 .messages::-webkit-scrollbar {
@@ -440,7 +451,7 @@ body > p a:hover {
    MESSAGE BUBBLES
    (.msg  = structured bubble with sender/text/time spans)
    (.messages li = plain <li> created by liveChatDisplay)
-   -> updated: bubble now wraps only the text (width: fit-content)
+   -> bubble wraps only the text (width: fit-content)
 ========================= */
 
 .msg,
